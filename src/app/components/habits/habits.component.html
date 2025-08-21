@@ -1,0 +1,39 @@
+<div class="card shadow-sm mb-3" id="habits">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span class="fw-bold">Habit Tracker</span>
+    <small class="text-muted">المكتمل: {{ completedCount }} / {{ habits.length }}</small>
+  </div>
+
+  <div class="card-body">
+    <div class="input-group mb-3">
+      <input type="text" class="form-control" placeholder="أضف عادة جديدة" [(ngModel)]="newHabit" (keyup.enter)="addHabit()"/>
+      <button class="btn btn-primary" (click)="addHabit()">إضافة</button>
+    </div>
+
+    <div class="d-flex gap-2 mb-3 flex-wrap">
+      <button class="btn btn-outline-success btn-sm" (click)="markAll(true)">تحديد الكل ✅</button>
+      <button class="btn btn-outline-secondary btn-sm" (click)="markAll(false)">إلغاء الكل ⛔</button>
+      <button class="btn btn-outline-danger btn-sm" (click)="clearCompleted()">حذف المكتمل 🗑️</button>
+    </div>
+
+    <div class="mb-3">
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="progressPercent">
+        <div class="progress-bar" [style.width.%]="progressPercent">{{ progressPercent }}%</div>
+      </div>
+    </div>
+
+    <ul class="list-group">
+      <li *ngFor="let h of habits" class="list-group-item d-flex align-items-center justify-content-between habit-item">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" [(ngModel)]="h.done" (change)="toggleByCheckbox($event, h)" [id]="'habit-' + h.id"/>
+          <label [for]="'habit-' + h.id" [class.text-muted]="h.done" [class.text-decoration-line-through]="h.done">{{ h.name }}</label>
+        </div>
+        <button class="btn btn-sm btn-outline-danger" (click)="deleteHabit(h.id)">حذف</button>
+      </li>
+
+      <li *ngIf="habits.length === 0" class="list-group-item text-center text-muted">
+        لا توجد عادات بعد — أضف أول عادة من فوق ✨
+      </li>
+    </ul>
+  </div>
+</div>

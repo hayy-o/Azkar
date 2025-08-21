@@ -1,0 +1,19 @@
+.progress {
+  height: 14px;
+  border-radius: 8px;
+}
+
+.progress-bar {
+  font-size: 0.75rem;
+  background-color: var(--sage);
+  transition: width 0.5s ease-in-out;
+}
+
+.habit-item {
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.habit-item:hover {
+  background-color: #f0f8ff;
+  transform: translateX(3px);
+}

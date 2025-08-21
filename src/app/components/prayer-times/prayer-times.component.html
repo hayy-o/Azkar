@@ -1,0 +1,32 @@
+<div class="card prayer-card shadow-lg border-0" id="prayer-times">
+  <div class="card-header text-center fw-bold" style="color: var(--text); background-color: var(--sage);">
+    مواقيت الصلاة
+  </div>
+
+  <!-- التاريخ -->
+  <div class="text-center my-2">
+    <span>{{ gregorianDate }}</span> |
+    <span>{{ hijriDate }}</span>
+  </div>
+
+  <div class="card-body">
+    <table class="table text-center align-middle prayer-table">
+      <thead>
+        <tr>
+          <th>الصلاة</th>
+          <th>الوقت</th>
+          <th>تمت الصلاة؟</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of prayers">
+          <td>{{ p.name }}</td>
+          <td>{{ p.time }}</td>
+          <td>
+            <input type="checkbox" [(ngModel)]="p.done">
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="fasting-container">
+  <ul class="fasting-list">
+    <li *ngFor="let f of fastingHabits">
+      <label>
+        <input type="checkbox" [(ngModel)]="f.done" />
+        {{ f.name }}
+      </label>
+    </li>
+  </ul>
+</div>

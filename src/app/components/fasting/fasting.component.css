@@ -1,0 +1,70 @@
+.fasting-container {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  max-width: 600px;
+  margin: auto;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fasting-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.fasting-container h3 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 22px;
+  color: #1e293b;
+  font-weight: bold;
+}
+
+.fasting-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fasting-list li {
+  background: #f5f2e7;
+  margin: 10px 0;
+  padding: 14px 18px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.fasting-list li:hover {
+  background: #ece7d9;
+  transform: scale(1.02);
+}
+
+.fasting-list input[type="checkbox"] {
+  margin-right: 14px;
+  width: 20px;
+  height: 20px;
+  accent-color: #7ba66a; /* لون أخضر مميز للـ checkbox */
+  cursor: pointer;
+}
+
+.fasting-list label {
+  font-size: 18px;
+  flex: 1;
+  cursor: pointer;
+  color: #374151;
+  display: flex;
+  align-items: center;
+}
+.fasting-list input[type="checkbox"]:checked + span {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.fasting-list li.checked {
+  background: #e6f4ea; /* خلفية خضراء فاتحة عند الاختيار */
+  border: 1px solid #7ba66a;
+}

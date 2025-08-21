@@ -1,0 +1,49 @@
+:root {
+  --bg: #f5f2e7;
+  --sage: #9caf88;
+  --text: #1e293b;
+  --accent: #FFD166;
+
+  --bg-dark: #1e293b;
+  --text-dark: #f5f2e7;
+  --sage-dark: #6b8f71;
+}
+
+body {
+  margin: 0;
+  font-family: 'Cairo', 'Segoe UI', sans-serif; /* خط عربي أنيق */
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dark-mode {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+.card-header {
+  color: var(--text);
+  background-color: var(--sage);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.dark-mode .card-header {
+  background-color: var(--sage-dark);
+  color: var(--text-dark);
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* جدول الصلاة */
+.prayer-table input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}

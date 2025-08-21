@@ -1,0 +1,19 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--sage);
+  padding: 15px 30px;
+  border-radius: 15px;
+}
+
+.navbar a.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.navbar a.nav-link:hover {
+  color: var(--accent);
+}

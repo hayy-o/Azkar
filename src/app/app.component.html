@@ -1,0 +1,64 @@
+<app-header></app-header>
+
+<div class="container">
+  <!-- الصفحة الرئيسية -->
+  <div *ngIf="currentView === 'home'" class="home-buttons">
+    <h2>Prayer Times</h2>
+    <app-prayer-times></app-prayer-times>
+<br>
+    <h2>My Habits</h2>
+    <app-habits></app-habits>
+<br>
+
+    <h2>Azkar</h2>
+    <div class="categories">
+      <button class="home-btn" *ngFor="let cat of azkarCategories" (click)="openView(cat.view)">
+        {{ cat.name }}
+      </button>
+    </div>
+  </div>
+
+  <!-- صفحة الأذكار -->
+  <div *ngIf="currentView !== 'home'" class="azkar-page">
+    <button class="back-btn" (click)="goHome()">⬅ رجوع</button>
+
+    <!-- الأذكار اليومية -->
+    <div *ngIf="currentView === 'dailyAzkar'">
+      <h2>الأذكار اليومية</h2>
+      <div class="azkar-list">
+        <div class="azkar-card" *ngFor="let z of dailyAzkar; let i = index">
+          <span class="number">{{ i + 1 }}.</span>
+          <span class="text">{{ z }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- أذكار الصباح -->
+    <div *ngIf="currentView === 'morningAzkar'">
+      <h2>أذكار الصباح</h2>
+      <div class="azkar-list">
+        <div class="azkar-card" *ngFor="let z of morningAzkar; let i = index">
+          <span class="number">{{ i + 1 }}.</span>
+          <span class="text">{{ z }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- أذكار المساء -->
+    <div *ngIf="currentView === 'eveningAzkar'">
+      <h2>أذكار المساء</h2>
+      <div class="azkar-list">
+        <div class="azkar-card" *ngFor="let z of eveningAzkar; let i = index">
+          <span class="number">{{ i + 1 }}.</span>
+          <span class="text">{{ z }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<br>
+<div class="fasting-section">
+  <h2>Fasting</h2>
+  <app-fasting></app-fasting>
+</div>
